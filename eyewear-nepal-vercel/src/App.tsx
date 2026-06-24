@@ -21,6 +21,9 @@ import AdminProducts from "@/pages/admin/AdminProducts";
 import AdminGallery from "@/pages/admin/AdminGallery";
 import AdminOrders from "@/pages/admin/AdminOrders";
 import AdminSettings from "@/pages/admin/AdminSettings";
+import AdminAppointments from "@/pages/admin/AdminAppointments";
+import AdminServices from "@/pages/admin/AdminServices";
+import AdminDentists from "@/pages/admin/AdminDentists";
 import NotFound from "@/pages/not-found";
 import { useLocation } from "wouter";
 
@@ -84,6 +87,15 @@ function Router() {
       </Route>
       <Route path="/admin/dashboard">
         {() => <ProtectedAdmin><AdminDashboard /></ProtectedAdmin>}
+      </Route>
+      <Route path="/admin/appointments">
+        {() => <ProtectedAdmin><AdminAppointments /></ProtectedAdmin>}
+      </Route>
+      <Route path="/admin/services">
+        {() => <ProtectedAdmin><AdminServices /></ProtectedAdmin>}
+      </Route>
+      <Route path="/admin/dentists">
+        {() => <ProtectedAdmin><AdminDentists /></ProtectedAdmin>}
       </Route>
       <Route path="/admin/banners">
         {() => <ProtectedAdmin><AdminBanners /></ProtectedAdmin>}
