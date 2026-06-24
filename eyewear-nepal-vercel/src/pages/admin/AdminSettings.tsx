@@ -80,10 +80,10 @@ export default function AdminSettings() {
       <div className="space-y-6">
         {/* Brand */}
         <section className="bg-white rounded-2xl border p-5">
-          <h2 className="font-semibold mb-4 text-primary">🏪 Brand जानकारी</h2>
+          <h2 className="font-semibold mb-4 text-primary">🏥 क्लिनिक जानकारी</h2>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <Field label="Website नाम" field="siteName" placeholder="Vision Nepal" />
-            <Field label="Tagline" field="tagline" placeholder="तपाईंको दृष्टिको लागि" />
+            <Field label="क्लिनिक नाम" field="siteName" placeholder="Tarkeswor Dentist" />
+            <Field label="Tagline" field="tagline" placeholder="आपको मुस्कुराहट हमारी प्राथमिकता" />
             <div className="md:col-span-2">
               <label className="block text-sm font-medium mb-1">Logo URL</label>
               <div className="flex gap-2">
@@ -111,10 +111,22 @@ export default function AdminSettings() {
         <section className="bg-white rounded-2xl border p-5">
           <h2 className="font-semibold mb-4 text-primary">📞 सम्पर्क जानकारी</h2>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <Field label="फोन" field="phone" placeholder="+977 9800000000" />
+            <Field label="मुख्य फोन" field="phone" placeholder="+977 9800000000" />
+            <Field label="आपातकाल फोन" field="emergencyPhone" placeholder="+977 9800000001" />
             <Field label="WhatsApp" field="whatsapp" placeholder="+977 9800000000" />
-            <Field label="Email" field="email" type="email" placeholder="info@visionnepal.com" />
-            <Field label="ठेगाना" field="address" placeholder="काठमाडौं, नेपाल" />
+            <Field label="Email" field="email" type="email" placeholder="info@tarkeswor-dentist.com" />
+            <div className="md:col-span-2">
+              <Field label="क्लिनिक ठेगाना" field="address" placeholder="Tarkeswor, Kathmandu, Nepal" />
+            </div>
+          </div>
+        </section>
+
+        {/* Clinic Hours */}
+        <section className="bg-white rounded-2xl border p-5">
+          <h2 className="font-semibold mb-4 text-primary">⏰ कार्य समय</h2>
+          <div className="space-y-4">
+            <TextArea label="कार्य समय विवरण" field="workingHours" placeholder="सोमबार - शुक्रबार: 9:00 AM - 6:00 PM, शनिबार: 10:00 AM - 4:00 PM" />
+            <TextArea label="बीमा जानकारी" field="insuranceInfo" placeholder="सभी प्रमुख बीमा योजनाएं स्वीकार" />
           </div>
         </section>
 
@@ -133,9 +145,9 @@ export default function AdminSettings() {
         <section className="bg-white rounded-2xl border p-5">
           <h2 className="font-semibold mb-4 text-primary">📋 नीति जानकारी</h2>
           <div className="space-y-4">
-            <TextArea label="डेलिभरी जानकारी" field="deliveryNote" placeholder="काठमाडौं उपत्यका: १-२ दिन..." />
-            <TextArea label="Return Policy" field="returnPolicy" placeholder="७ दिन भित्र return गर्न मिल्छ..." />
-            <TextArea label="बैंक/भुक्तानी विवरण" field="bankDetails" placeholder="Khalti: 9800000000 | eSewa: 9800000000" />
+            <TextArea label="कैन्सेलेशन नीति" field="cancellationPolicy" placeholder="अपॉइंटमेंट 24 घंटा पहले कैन्सल किया जा सकता है..." />
+            <TextArea label="भुक्तानी विधि" field="bankDetails" placeholder="नगद, क्रेडिट कार्ड, डेबिट कार्ड, eSewa, Khalti" />
+            <TextArea label="रोगी की गोपनीयता" field="privacyPolicy" placeholder="हम सभी रोगी की जानकारी की गोपनीयता बनाए रखते हैं..." />
           </div>
         </section>
 

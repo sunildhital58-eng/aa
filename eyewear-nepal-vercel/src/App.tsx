@@ -11,6 +11,8 @@ import Checkout from "@/pages/Checkout";
 import Gallery from "@/pages/Gallery";
 import Contact from "@/pages/Contact";
 import Orders from "@/pages/Orders";
+import Appointment from "@/pages/Appointment";
+import BeforeAfter from "@/pages/BeforeAfter";
 import AdminLogin from "@/pages/admin/AdminLogin";
 import AdminLayout from "@/pages/admin/AdminLayout";
 import AdminDashboard from "@/pages/admin/AdminDashboard";
@@ -68,6 +70,12 @@ function Router() {
       </Route>
       <Route path="/orders">
         {() => <PublicLayout><Orders /></PublicLayout>}
+      </Route>
+      <Route path="/appointment">
+        {() => <PublicLayout><Appointment /></PublicLayout>}
+      </Route>
+      <Route path="/before-after">
+        {() => <PublicLayout><BeforeAfter /></PublicLayout>}
       </Route>
 
       {/* Admin */}

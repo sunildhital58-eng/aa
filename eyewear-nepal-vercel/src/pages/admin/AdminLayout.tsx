@@ -3,16 +3,17 @@ import { Link, useLocation } from "wouter";
 import { motion, AnimatePresence } from "framer-motion";
 import {
   LayoutDashboard, Image, Package, Grid, ShoppingBag,
-  Settings, LogOut, Menu, X, ChevronRight, Eye
+  Settings, LogOut, Menu, X, ChevronRight, Eye, Calendar, Tooth, Users
 } from "lucide-react";
 import { useAdmin } from "@/contexts/AdminContext";
 
 const NAV = [
   { label: "Dashboard", href: "/admin/dashboard", icon: LayoutDashboard },
+  { label: "Appointments", href: "/admin/appointments", icon: Calendar },
+  { label: "Services", href: "/admin/services", icon: Tooth },
+  { label: "Dentists", href: "/admin/dentists", icon: Users },
   { label: "Banners", href: "/admin/banners", icon: Image },
-  { label: "Products", href: "/admin/products", icon: Package },
   { label: "Gallery", href: "/admin/gallery", icon: Grid },
-  { label: "Orders", href: "/admin/orders", icon: ShoppingBag },
   { label: "Settings", href: "/admin/settings", icon: Settings },
 ];
 
@@ -32,10 +33,10 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
       <div className="p-5 border-b border-white/10">
         <div className="flex items-center gap-3">
           <div className="w-9 h-9 bg-primary rounded-full flex items-center justify-center">
-            <Eye size={18} className="text-white" />
+            <Tooth size={18} className="text-white" />
           </div>
           <div>
-            <p className="text-white font-bold text-sm">Vision Nepal</p>
+            <p className="text-white font-bold text-sm">Tarkeswor Dentist</p>
             <p className="text-gray-400 text-xs">Admin Panel</p>
           </div>
         </div>

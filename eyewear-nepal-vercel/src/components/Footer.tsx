@@ -1,5 +1,5 @@
 import { Link } from "wouter";
-import { Eye, Facebook, Instagram, Youtube, Phone, Mail, MapPin, MessageCircle, Lock } from "lucide-react";
+import { Tooth, Facebook, Instagram, Youtube, Phone, Mail, MapPin, MessageCircle, Lock, Clock } from "lucide-react";
 import { useSiteSettings } from "@/hooks/useFirestore";
 import { useAdmin } from "@/contexts/AdminContext";
 import { useState } from "react";
@@ -33,16 +33,16 @@ export default function Footer() {
               ) : (
                 <div className="flex items-center gap-2">
                   <div className="bg-primary text-white rounded-full p-2">
-                    <Eye size={18} />
+                    <Tooth size={18} />
                   </div>
                   <span className="font-serif text-xl font-bold text-white">
-                    {settings.siteName || "Vision Nepal"}
+                    {settings.siteName || "Tarkeswor Dentist"}
                   </span>
                 </div>
               )}
             </div>
             <p className="text-sm text-gray-400 mb-4 leading-relaxed">
-              {settings.aboutText || "नेपालको सर्वश्रेष्ठ eyewear store"}
+              {settings.aboutText || "प्रीमियम दंत चिकित्सा सेवा प्रदान गर्ने क्लिनिक"}
             </p>
             <div className="flex gap-3 flex-wrap">
               {settings.facebook && (
@@ -78,9 +78,9 @@ export default function Footer() {
             <ul className="space-y-2">
               {[
                 { label: "होम", href: "/" },
-                { label: "पसल", href: "/shop" },
-                { label: "ग्यालरी", href: "/gallery" },
-                { label: "अर्डर ट्र्याक", href: "/orders" },
+                { label: "सेवाहरु", href: "/services" },
+                { label: "हाम्रो टिम", href: "/team" },
+                { label: "पहिले र पछिले", href: "/before-after" },
                 { label: "सम्पर्क", href: "/contact" },
               ].map(l => (
                 <li key={l.href}>
@@ -92,21 +92,21 @@ export default function Footer() {
             </ul>
           </div>
 
-          {/* Policy */}
+          {/* Info */}
           <div>
             <h3 className="text-white font-semibold mb-4 text-lg">जानकारी</h3>
             <div className="space-y-3 text-sm text-gray-400">
               <div>
-                <p className="text-gray-300 font-medium mb-1">डेलिभरी</p>
-                <p>{settings.deliveryNote || "काठमाडौं: १-२ दिन, बाहिर: ३-५ दिन"}</p>
+                <p className="text-gray-300 font-medium mb-1 flex items-center gap-1"><Clock size={14} /> कार्य समय</p>
+                <p text-xs>{settings.workingHours || "सोमबार - शुक्रबार: 9:00 AM - 6:00 PM"}</p>
               </div>
               <div>
-                <p className="text-gray-300 font-medium mb-1">रिटर्न पोलिसी</p>
-                <p>{settings.returnPolicy || "७ दिन भित्र return"}</p>
+                <p className="text-gray-300 font-medium mb-1">बीमा</p>
+                <p>{settings.insuranceInfo || "सभी प्रमुख बीमा योजनाएं स्वीकार"}</p>
               </div>
               <div>
-                <p className="text-gray-300 font-medium mb-1">भुक्तानी</p>
-                <p>Cash on Delivery (COD)</p>
+                <p className="text-gray-300 font-medium mb-1">आपातकाल</p>
+                <p>{settings.emergencyPhone || "उपलब्ध है"}</p>
               </div>
             </div>
           </div>
@@ -155,7 +155,7 @@ export default function Footer() {
             onClick={handleSecretClick}
             className="hover:text-gray-400 transition-colors cursor-default select-none text-center sm:text-left"
           >
-            © 2025 {settings.siteName || "Vision Nepal"}. सबै अधिकार सुरक्षित।
+            © 2025 {settings.siteName || "Tarkeswor Dentist"}. सबै अधिकार सुरक्षित।
           </button>
 
           {/* Admin Panel Link - always visible */}

@@ -1,15 +1,14 @@
 import { useState, useEffect } from "react";
 import { Link, useLocation } from "wouter";
-import { ShoppingCart, Search, Menu, X, Eye, Package } from "lucide-react";
+import { Search, Menu, X, Tooth, Calendar, Phone } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
-import { useCart } from "@/contexts/CartContext";
 import { useSiteSettings } from "@/hooks/useFirestore";
 
 const NAV_LINKS = [
   { label: "होम", href: "/" },
-  { label: "पसल", href: "/shop" },
-  { label: "ग्यालरी", href: "/gallery" },
-  { label: "अर्डर ट्र्याक", href: "/orders" },
+  { label: "सेवाहरु", href: "/services" },
+  { label: "हाम्रो टिम", href: "/team" },
+  { label: "पहिले र पछिले", href: "/before-after" },
   { label: "सम्पर्क", href: "/contact" },
 ];
 
@@ -18,7 +17,6 @@ export default function Navbar() {
   const [searchOpen, setSearchOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
   const [scrolled, setScrolled] = useState(false);
-  const { count } = useCart();
   const { settings } = useSiteSettings();
   const [location, setLocation] = useLocation();
 
@@ -39,15 +37,6 @@ export default function Navbar() {
     document.body.style.overflow = menuOpen ? "hidden" : "";
     return () => { document.body.style.overflow = ""; };
   }, [menuOpen]);
-
-  const handleSearch = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (searchQuery.trim()) {
-      setLocation(`/shop?q=${encodeURIComponent(searchQuery.trim())}`);
-      setSearchOpen(false);
-      setSearchQuery("");
-    }
-  };
 
   return (
     <>
@@ -71,14 +60,14 @@ export default function Navbar() {
               ) : (
                 <div className="flex items-center gap-2">
                   <div className="bg-primary text-white rounded-full p-1.5 md:p-2">
-                    <Eye size={18} />
+                    <Tooth size={18} />
                   </div>
                   <div>
                     <div className="font-serif text-base md:text-xl font-bold text-primary leading-tight">
-                      {settings.siteName || "Vision Nepal"}
+                      {settings.siteName || "Tarkeswor Dentist"}
                     </div>
                     <div className="text-xs text-muted-foreground hidden md:block">
-                      {settings.tagline || "तपाईंको दृष्टिको लागि सर्वश्रेष्ठ"}
+                      {settings.tagline || "आपको मुस्कुराहट हमारी प्राथमिकता"}
                     </div>
                   </div>
                 </div>
@@ -105,30 +94,22 @@ export default function Navbar() {
 
             {/* Actions */}
             <div className="flex items-center gap-1 md:gap-2">
-              <button
-                onClick={() => setSearchOpen(!searchOpen)}
-                className="p-2 rounded-full hover:bg-muted transition-colors"
-                aria-label="Search"
-              >
-                <Search size={20} />
-              </button>
-
               <Link
-                href="/cart"
-                className="relative p-2 rounded-full hover:bg-muted transition-colors"
-                aria-label="Cart"
+                href="/appointment"
+                className="hidden md:flex items-center gap-1.5 bg-primary text-white px-4 py-2 rounded-full text-sm font-medium hover:bg-primary/90 transition-colors"
               >
-                <ShoppingCart size={20} />
-                {count > 0 && (
-                  <motion.span
-                    initial={{ scale: 0 }}
-                    animate={{ scale: 1 }}
-                    className="cart-badge"
-                  >
-                    {count > 9 ? "9+" : count}
-                  </motion.span>
-                )}
+                <Calendar size={16} />
+                अपॉइंटमेंट
               </Link>
+
+              {settings.phone && (
+                <a
+                  href={`tel:${settings.phone}`}
+                  className="hidden md:flex items-center gap-1.5 text-primary px-3 py-2 rounded-full hover:bg-primary/10 transition-colors text-sm font-medium"
+                >
+                  <Phone size={16} />
+                </a>
+              )}
 
               <button
                 className="md:hidden p-2 rounded-full hover:bg-muted transition-colors"
@@ -141,41 +122,7 @@ export default function Navbar() {
           </div>
         </div>
 
-        {/* Search Bar */}
-        <AnimatePresence>
-          {searchOpen && (
-            <motion.div
-              initial={{ height: 0, opacity: 0 }}
-              animate={{ height: "auto", opacity: 1 }}
-              exit={{ height: 0, opacity: 0 }}
-              className="border-t bg-white overflow-hidden"
-            >
-              <form onSubmit={handleSearch} className="container mx-auto px-4 py-3 flex gap-2">
-                <input
-                  type="text"
-                  value={searchQuery}
-                  onChange={e => setSearchQuery(e.target.value)}
-                  placeholder="चश्मा खोज्नुहोस्..."
-                  className="flex-1 px-4 py-2.5 border rounded-lg focus:outline-none focus:ring-2 focus:ring-primary/50 text-sm"
-                  autoFocus
-                />
-                <button
-                  type="submit"
-                  className="bg-primary text-white px-4 py-2 rounded-lg text-sm font-medium hover:bg-primary/90 transition-colors"
-                >
-                  खोज्नुहोस्
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setSearchOpen(false)}
-                  className="p-2 hover:bg-muted rounded-lg"
-                >
-                  <X size={18} />
-                </button>
-              </form>
-            </motion.div>
-          )}
-        </AnimatePresence>
+
       </header>
 
       {/* Mobile Menu */}
@@ -200,10 +147,10 @@ export default function Navbar() {
               <div className="flex items-center justify-between p-4 border-b shrink-0">
                 <div className="flex items-center gap-2">
                   <div className="bg-primary text-white rounded-full p-1.5">
-                    <Eye size={16} />
+                    <Tooth size={16} />
                   </div>
                   <span className="font-serif text-base font-bold text-primary">
-                    {settings.siteName || "Vision Nepal"}
+                    {settings.siteName || "Tarkeswor Dentist"}
                   </span>
                 </div>
                 <button
@@ -242,32 +189,32 @@ export default function Navbar() {
               {/* Bottom section */}
               <div className="p-4 border-t shrink-0 space-y-3">
                 <Link
-                  href="/cart"
+                  href="/appointment"
                   onClick={() => setMenuOpen(false)}
-                  className="flex items-center justify-between w-full bg-primary text-white px-4 py-3 rounded-xl font-semibold hover:bg-primary/90 transition-colors"
+                  className="flex items-center gap-2 w-full bg-primary text-white px-4 py-3 rounded-xl font-semibold hover:bg-primary/90 transition-colors"
                 >
-                  <span className="flex items-center gap-2">
-                    <ShoppingCart size={18} />
-                    मेरो Cart
-                  </span>
-                  {count > 0 && (
-                    <span className="bg-white text-primary text-xs font-bold px-2 py-0.5 rounded-full">
-                      {count}
-                    </span>
-                  )}
-                </Link>
-                <Link
-                  href="/orders"
-                  onClick={() => setMenuOpen(false)}
-                  className="flex items-center gap-2 w-full border px-4 py-2.5 rounded-xl font-medium text-sm hover:bg-muted transition-colors"
-                >
-                  <Package size={16} />
-                  अर्डर ट्र्याक गर्नुहोस्
+                  <Calendar size={18} />
+                  अपॉइंटमेंट लिनुहोस्
                 </Link>
                 {settings.phone && (
-                  <p className="text-xs text-muted-foreground text-center">
-                    📞 {settings.phone}
-                  </p>
+                  <a
+                    href={`tel:${settings.phone}`}
+                    onClick={() => setMenuOpen(false)}
+                    className="flex items-center gap-2 w-full border px-4 py-3 rounded-xl font-medium text-sm hover:bg-muted transition-colors"
+                  >
+                    <Phone size={16} className="text-primary" />
+                    <span>{settings.phone}</span>
+                  </a>
+                )}
+                {settings.whatsapp && (
+                  <a
+                    href={`https://wa.me/${settings.whatsapp.replace(/\D/g, "")}`}
+                    target="_blank" rel="noopener noreferrer"
+                    onClick={() => setMenuOpen(false)}
+                    className="flex items-center gap-2 w-full bg-green-600 text-white px-4 py-2.5 rounded-xl font-medium text-sm hover:bg-green-500 transition-colors"
+                  >
+                    <span>WhatsApp सम्पर्क</span>
+                  </a>
                 )}
               </div>
             </motion.div>

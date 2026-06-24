@@ -1,4 +1,5 @@
-export interface Product {
+// Dental Service instead of Product
+export interface DentalService {
   id: string;
   name: string;
   description: string;
@@ -7,11 +8,59 @@ export interface Product {
   images: string[];
   category: string;
   tags: string[];
-  inStock: boolean;
+  available: boolean;
   featured: boolean;
   rating: number;
   reviews: number;
+  duration: number; // in minutes
   createdAt: number;
+}
+
+// Keep Product interface for backward compatibility
+export interface Product extends DentalService {
+  inStock: boolean;
+}
+
+export interface Dentist {
+  id: string;
+  name: string;
+  specialization: string;
+  qualifications: string[];
+  experience: number; // years
+  bio: string;
+  image: string;
+  rating: number;
+  reviews: number;
+  availability: string[];
+  order: number;
+}
+
+export interface Appointment {
+  id: string;
+  patientName: string;
+  patientPhone: string;
+  patientEmail: string;
+  serviceId: string;
+  serviceName: string;
+  dentistId: string;
+  dentistName: string;
+  appointmentDate: string; // YYYY-MM-DD
+  appointmentTime: string; // HH:MM
+  notes?: string;
+  status: 'pending' | 'confirmed' | 'completed' | 'cancelled';
+  createdAt: number;
+}
+
+export interface BeforeAfter {
+  id: string;
+  title: string;
+  description: string;
+  beforeImage: string;
+  afterImage: string;
+  serviceCategory: string;
+  patientName?: string;
+  rating: number;
+  order: number;
 }
 
 export interface Banner {
@@ -70,25 +119,27 @@ export interface SiteSettings {
   youtube: string;
   whatsapp: string;
   aboutText: string;
-  deliveryNote: string;
-  returnPolicy: string;
-  bankDetails: string;
+  workingHours: string;
+  emergencyPhone?: string;
+  insuranceInfo?: string;
+  videoConsultation?: boolean;
 }
 
 export const DEFAULT_SETTINGS: SiteSettings = {
-  siteName: 'Vision Nepal',
+  siteName: 'Tarkeswor Dentist',
   logoUrl: '',
-  tagline: 'तपाईंको दृष्टिको लागि सर्वश्रेष्ठ',
+  tagline: 'आपको मुस्कुराहट हमारी प्राथमिकता',
   phone: '+977 9800000000',
-  email: 'info@visionnepal.com',
-  address: 'काठमाडौं, नेपाल',
-  facebook: 'https://facebook.com',
-  instagram: 'https://instagram.com',
+  email: 'info@tarkeswor-dentist.com',
+  address: 'Tarkeswor, Kathmandu, Nepal',
+  facebook: 'https://facebook.com/tarkeswor-dentist',
+  instagram: 'https://instagram.com/tarkeswor_dentist',
   tiktok: 'https://tiktok.com',
   youtube: 'https://youtube.com',
   whatsapp: '+977 9800000000',
-  aboutText: 'हामी नेपालको सर्वश्रेष्ठ eyewear store हौं। उच्च गुणस्तरको चश्मा, sunglasses र contact lenses।',
-  deliveryNote: 'काठमाडौं उपत्यकामा १-२ दिन, बाहिर ३-५ दिन',
-  returnPolicy: '७ दिन भित्र return गर्न मिल्छ',
-  bankDetails: 'Khalti / eSewa: 9800000000',
+  aboutText: 'Tarkeswor Dentist क्लिनिक आधुनिक दंत सेवा प्रदान गर्ने एक प्रीमियम डेंटल क्लिनिक हो। हामी उच्च गुणस्तरको दंत चिकित्सा सेवा र रोगी-केंद्रित देखभाल प्रदान गर्छौं।',
+  workingHours: 'सोमबार - शुक्रबार: 9:00 AM - 6:00 PM, शनिबार: 10:00 AM - 4:00 PM, आइतबार: बंद',
+  emergencyPhone: '+977 9800000001',
+  insuranceInfo: 'सभी प्रमुख बीमा योजनाएं स्वीकार',
+  videoConsultation: true,
 };
